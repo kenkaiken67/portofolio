@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muh. Zhafran RP — Ultimate Cyber Portfolio</title>
+  <meta name="description" content="Portofolio Muh. Zhafran Ridwan Putra, Cyber Security Enthusiast & Web Developer.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var temaTersimpan = localStorage.getItem('tema');
+      if (temaTersimpan === 'neon' || temaTersimpan === 'matrix') {
+        document.documentElement.setAttribute('data-theme', temaTersimpan);
+      }
+    } catch (e) {}
+  </script>
+
+  <style>
+    /* =========================================================
+       ULTIMATE CYBER SECURITY THEME (10 INTERACTIVE FEATURES)
+       ========================================================= */
+    :root {
+      --bg: #020402;
+      --surface: #060b08;
+      --ink: #00ff41;
+      --muted: #2f8541;
+      --line: #103017;
+      --accent: #00ff41;
+      --accent-ink: #000000;
+
+      --font-head: 'Share Tech Mono', monospace;
+      --font-body: 'Fira Code', monospace;
+
+      --sidebar: 280px;
+      --gap: 3rem;
+    }
+
+    :root[data-theme="neon"] {
+      --bg: #020207;
+      --surface: #050712;
+      --ink: #00f0ff;
+      --muted: #007680;
+      --line: #00252b;
+      --accent: #00f0ff;
+      --accent-ink: #000000;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    #matrixCanvas {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.18;
+    }
+
+    body::before {
+      content: " ";
+      display: block;
+      position: fixed;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+      z-index: 998;
+      background-size: 100% 2px, 3px 100%;
+      pointer-events: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-body); font-size: 0.95rem; line-height: 1.6;
+      text-shadow: 0 0 5px rgba(0, 255, 65, 0.3);
+      padding-bottom: 5.5rem;
+      position: relative;
+    }
+
+    .layout, .cyber-ticker, .mobile-hud, .mobile-taskbar, .lightbox-modal {
+      position: relative;
+      z-index: 2;
+    }
+
+    h1, h2, h3, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    [hidden] { display: none !important; }
+
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    :focus-visible { outline: 2px dashed var(--accent); outline-offset: 4px; }
+
+    .cyber-ticker {
+      background: var(--surface);
+      border-bottom: 1px dashed var(--line);
+      color: var(--muted);
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      padding: 0.3rem 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .cyber-ticker span { color: var(--accent); margin-right: 2rem; }
+
+    .layout {
+      display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      gap: var(--gap); max-width: 1120px; margin: 0 auto; padding: 0 1.5rem;
+    }
+
+    .sidebar {
+      position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 2rem 0;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
+      border-right: 1px dashed var(--line);
+      background: rgba(3, 5, 3, 0.95);
+      backdrop-filter: blur(6px);
+    }
+
+    .avatar {
+      width: 75px; height: 55px; display: grid; place-items: center;
+      background: var(--surface); color: var(--accent); border: 1px solid var(--accent);
+      font-family: var(--font-head); font-size: 1.8rem; margin-bottom: 1rem;
+      box-shadow: 0 0 10px var(--line);
+    }
+
+    .nama { font-family: var(--font-head); font-weight: 700; font-size: 1.6rem; line-height: 1.15; }
+    .peran { margin-top: .3rem; font-weight: 600; color: var(--accent); font-size: 0.9rem; }
+    .ringkas { margin-top: .75rem; color: var(--muted); font-size: 0.85rem; }
+
+    .sys-stats {
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      padding: 0.7rem;
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.3rem;
+    }
+    .sys-stats span { color: var(--accent); }
+
+    .menu ul { display: grid; gap: .35rem; }
+    .menu a { display: inline-block; padding: .25rem 0.5rem; color: var(--muted); font-size: 0.9rem; transition: 0.2s; }
+    .menu a:hover { color: var(--ink); background: var(--surface); text-shadow: 0 0 8px var(--accent); }
+    .menu a[aria-current="true"] { color: var(--accent); background: var(--surface); border-left: 3px solid var(--accent); }
+
+    .sidebar-bawah { display: grid; gap: 0.5rem; padding-right: 1.5rem; }
+    .tombol-opsi-baris { display: flex; gap: 0.4rem; }
+    .tombol-tema, .tombol-audio, .tombol-bgm {
+      flex: 1; padding: .3rem .4rem; background: transparent;
+      border: 1px dashed var(--muted); cursor: pointer; color: var(--muted);
+      text-transform: uppercase; font-size: 0.65rem; font-family: var(--font-head);
+      transition: 0.2s; text-align: center;
+    }
+    .tombol-tema:hover, .tombol-audio:hover, .tombol-bgm:hover { color: var(--accent); border-color: var(--accent); background: var(--surface); }
+    .tombol-bgm.playing { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 8px var(--accent); background: var(--surface); }
+
+    .mobile-hud {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px dashed var(--accent);
+      padding: 0.6rem 1rem;
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .mobile-hud .status-online { color: var(--accent); }
+
+    .mobile-taskbar {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(3, 5, 3, 0.98);
+      border-top: 1px solid var(--accent);
+      padding: 0.4rem 0.2rem;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 -4px 15px rgba(0,0,0,0.8);
+    }
+    .mobile-taskbar ul { display: flex; justify-content: space-around; align-items: center; }
+    .mobile-taskbar a {
+      font-family: var(--font-head); font-size: 0.65rem; color: var(--muted);
+      text-align: center; text-transform: uppercase; padding: 0.3rem 0.4rem;
+      border-radius: 4px; transition: 0.2s;
+    }
+    .mobile-taskbar a:hover, .mobile-taskbar a[aria-current="true"] {
+      color: var(--accent); background: var(--surface); text-shadow: 0 0 5px var(--accent);
+    }
+
+    .konten { padding: 3rem 0 2rem; max-width: 44rem; }
+    .bagian { padding-bottom: 3.5rem; scroll-margin-top: 2rem; }
+    
+    .bagian > h2 {
+      font-family: var(--font-head); font-size: 1.4rem; margin-top: 1.5rem; margin-bottom: 1.2rem;
+      border-bottom: 1px dashed var(--line); padding-bottom: 0.4rem;
+      color: var(--accent);
+    }
+
+    .bagian p + p { margin-top: 1rem; }
+    h3 { font-family: var(--font-head); font-size: 1.05rem; }
+
+    .kelompok + .kelompok { margin-top: 2rem; }
+    .kelompok > h3 { margin-bottom: .75rem; color: var(--muted); }
+
+    .skill-daftar { display: grid; gap: 1rem; }
+    .skill-item { cursor: pointer; padding: 0.4rem; border: 1px solid transparent; transition: 0.2s; }
+    .skill-item:hover { border-color: var(--line); background: var(--surface); }
+    .skill-kepala { display: flex; justify-content: space-between; margin-bottom: .3rem; font-size: 0.85rem; }
+    .bar { height: 6px; background: var(--surface); border: 1px solid var(--line); }
+    .bar-isi {
+      display: block; height: 100%; width: var(--level);
+      background: var(--accent); box-shadow: 0 0 10px var(--accent);
+      transition: width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .js .bar-isi { width: 0; }
+    .js .bar-isi.terlihat { width: var(--level); }
+    .skill-log { font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; font-style: italic; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+    .chips li { padding: .2rem .7rem; background: var(--surface); border: 1px solid var(--line); font-size: 0.8rem; }
+    .chips li:hover { border-color: var(--accent); background: rgba(0, 255, 65, 0.1); }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    .filter-bar button {
+      padding: .2rem .7rem; background: transparent; border: 1px solid var(--line);
+      cursor: pointer; font-size: 0.85rem;
+    }
+    .filter-bar button:hover { border-color: var(--accent); }
+    .filter-bar button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: 0 0 5px var(--accent); }
+    
+    .item {
+      display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem;
+      padding: 1.25rem 0; border-top: 1px dashed var(--line);
+    }
+    .daftar { border-bottom: 1px dashed var(--line); }
+    .item-meta { color: var(--muted); font-size: 0.85rem; }
+    .item-isi > p { margin-top: .35rem; font-size: 0.9rem; }
+    .lembaga { color: var(--accent); }
+    .riwayat { grid-template-columns: 8.5rem minmax(0, 1fr); }
+
+    .toggle {
+      display: inline-flex; align-items: flex-start; gap: .5rem;
+      padding: 0; background: none; border: 0; cursor: pointer;
+      font-family: var(--font-head); font-size: 1.05rem; text-align: left;
+    }
+    .toggle:hover { color: var(--accent); text-shadow: 0 0 8px var(--accent); }
+    .toggle::before { content: "[+]"; color: var(--muted); font-size: 0.85rem; flex-shrink: 0; }
+    .toggle[aria-expanded="true"]::before { content: "[-]"; color: var(--accent); flex-shrink: 0; }
+
+    .detail { margin-top: .75rem; padding-left: .75rem; border-left: 1px dashed var(--accent); }
+    .tautan { display: inline-block; margin-top: .5rem; color: var(--accent); text-decoration: underline dashed; font-size: 0.9rem; }
+
+    .terminal-box {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      padding: 1rem;
+      margin-top: 1.5rem;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      box-shadow: 0 0 12px var(--line);
+    }
+    .terminal-output {
+      max-height: 160px;
+      overflow-y: auto;
+      margin-bottom: 0.5rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.3rem;
+    }
+    .terminal-input-line {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .terminal-input-line span { color: var(--accent); font-family: var(--font-head); }
+    .terminal-input {
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      width: 100%;
+      outline: none;
+    }
+
+    .img-cyber {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin-top: .8rem;
+      border: 1px dashed var(--accent);
+      padding: 3px;
+      background: var(--surface);
+      filter: grayscale(80%) sepia(20%) hue-rotate(80deg) brightness(0.8);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .img-cyber:hover {
+      filter: grayscale(0%) sepia(0%) hue-rotate(0deg) brightness(1);
+      box-shadow: 0 0 15px var(--accent);
+    }
+
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 2rem;
+    }
+    .lightbox-modal.aktif { display: flex; }
+    .lightbox-content {
+      max-width: 90%; max-height: 90%;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 30px var(--accent);
+    }
+    .lightbox-close {
+      position: absolute; top: 1.5rem; right: 2rem;
+      background: transparent; border: 1px solid var(--accent);
+      color: var(--accent); padding: 0.3rem 0.8rem; cursor: pointer;
+      font-family: var(--font-head); font-size: 1rem;
+    }
+
+    .kontak-form { display: grid; gap: .85rem; margin-top: 1rem; max-width: 30rem; }
+    .kontak-form label { display: grid; gap: .25rem; font-size: 0.85rem; color: var(--muted); }
+    .kontak-form input, .kontak-form textarea {
+      width: 100%; padding: .55rem .75rem; background: var(--surface); color: var(--ink);
+      border: 1px solid var(--line); font-family: var(--font-body); font-size: 0.9rem;
+    }
+    .kontak-form input:focus, .kontak-form textarea:focus { border-color: var(--accent); box-shadow: inset 0 0 5px var(--accent); }
+    .kontak-form textarea { min-height: 5.5rem; resize: vertical; }
+
+    .tombol-baris { display: flex; gap: .6rem; }
+    .tombol {
+      padding: .45rem .9rem; background: transparent; color: var(--accent);
+      border: 1px solid var(--accent); cursor: pointer; text-transform: uppercase; font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .tombol:hover { background: var(--accent); color: var(--accent-ink); box-shadow: 0 0 8px var(--accent); }
+    
+    .footer { padding-top: 1.2rem; border-top: 1px dashed var(--line); color: var(--muted); font-size: .8rem; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 4.5rem; transform: translate(-50%, 1rem);
+      padding: .5rem 1rem; background: var(--accent); color: var(--accent-ink);
+      border-radius: 0; opacity: 0; font-family: var(--font-head); font-size: 0.85rem;
+      transition: opacity .2s ease, transform .2s ease; z-index: 1030;
+    }
+    .toast.tampil { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1000px) {
+      .layout { grid-template-columns: 1fr; gap: 0; padding: 0 1rem; }
+      .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px dashed var(--line); padding: 1.5rem 0 1rem; }
+      .menu { display: none !important; }
+      .mobile-hud { display: flex; }
+      .mobile-taskbar { display: block; }
+      .item, .riwayat { grid-template-columns: 1fr; gap: .2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Menggunakan nama file asli sesuai folder lu -->
+  <audio id="bgmAudio" src="perfect face - mighty eagle super slowed.mp3" preload="auto" loop></audio>
+
+  <canvas id="matrixCanvas"></canvas>
+
+  <div class="cyber-ticker">
+    <marquee scrollamount="5">
+      <span>[SYS_LOG] Secure connection established with Makassar node.</span>
+      <span>[ALERT] Zero unauthorized intrusion detected.</span>
+      <span>[STATUS] Firewall active — Running encrypted SSL tunnel.</span>
+      <span>[INFO] Welcome to Zhafran Security & Dev Terminal v2.6.</span>
+    </marquee>
+  </div>
+
+  <header class="mobile-hud">
+    <span>[Zhafran_OS v2.6]</span>
+    <span class="status-online">● SECURE</span>
+    <div style="display: flex; gap: 0.3rem;">
+      <button class="tombol-bgm" id="tombolBgmMobile" type="button" style="padding: 0.2rem 0.3rem; font-size: 0.6rem;">BGM: Off</button>
+      <button class="tombol-audio" id="tombolAudioMobile" type="button" style="padding: 0.2rem 0.3rem; font-size: 0.6rem;">Sound: ON</button>
+      <button class="tombol-tema" id="tombolTemaMobile" type="button" style="padding: 0.2rem 0.3rem; font-size: 0.6rem;">Theme</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="identitas">
+        <div class="avatar" aria-hidden="true">&gt;_</div>
+        <h1 class="nama">Muh. Zhafran RP</h1>
+        <p class="peran">Cyber Security & UI/UX</p>
+        <p class="ringkas">Siswa RPL SMK Darussalam yang berfokus pada eksplorasi sistem keamanan, web development, dan desain antarmuka.</p>
+      </div>
+
+      <div class="sys-stats">
+        <div>SYS_STATUS: <span id="sysSec">SECURE</span></div>
+        <div>UPTIME: <span id="sysUptime">00:00:00</span></div>
+        <div>HOST: <span>Makassar, ID</span></div>
+      </div>
+
+      <nav class="menu" id="menuUtama">
+        <ul>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#keahlian">Keahlian</a></li>
+          <li><a href="#proyek">Sistem_Proyek</a></li>
+          <li><a href="#pengalaman">Log_Pengalaman</a></li>
+          <li><a href="#prestasi">Achievements.log</a></li>
+          <li><a href="#pelatihan">Training.cert</a></li>
+          <li><a href="#kontak">Ping_Me</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-bawah">
+        <div class="tombol-opsi-baris">
+          <button class="tombol-tema" id="tombolTema" type="button">Theme</button>
+          <button class="tombol-audio" id="tombolAudio" type="button">Sound: ON</button>
+        </div>
+        <button class="tombol-bgm" id="tombolBgm" type="button">♪ Perfect Face (Off)</button>
+      </div>
+    </aside>
+
+    <nav class="mobile-taskbar" aria-label="Mobile Navigation">
+      <ul>
+        <li><a href="#tentang">~/About</a></li>
+        <li><a href="#keahlian">~/Skills</a></li>
+        <li><a href="#proyek">~/Project</a></li>
+        <li><a href="#pengalaman">~/Exp</a></li>
+        <li><a href="#prestasi">~/Awards</a></li>
+        <li><a href="#pelatihan">~/Certs</a></li>
+        <li><a href="#kontak">~/Ping</a></li>
+      </ul>
+    </nav>
+
+    <main id="konten" class="konten">
+      <section id="tentang" class="bagian">
+        <h2>whoami</h2>
+        <p>Halo, saya adalah seorang siswa SMK Darussalam jurusan Rekayasa Perangkat Lunak. Saya memiliki minat besar dalam mendalami dunia programming dan cyber security.</p>
+        <p>Saat ini berfokus pada pembuatan website (Database & UI/UX), simulasi pengujian keamanan (menggunakan tools seperti Gobuster dan Dirb), dan pengeditan video. Terbuka untuk kolaborasi atau proyek terkait pengembangan sistem.</p>
+        
+        <div class="terminal-box">
+          <div class="terminal-output" id="terminalOutput">
+            <div>Zhafran_CLI v2.6. Ketik 'help' untuk melihat daftar perintah rahasia.</div>
+          </div>
+          <div class="terminal-input-line">
+            <span>guest@zhafran:~$</span>
+            <input type="text" class="terminal-input" id="terminalInput" placeholder="ketik perintah (contoh: help, skills, bgm)..." autocomplete="off">
+          </div>
+        </div>
+      </section>
+
+      <section id="keahlian" class="bagian">
+        <h2>skills.sh</h2>
+        <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem;">[ Tip: Klik pada salah satu kotak keahlian untuk melihat status diagnostik modul ]</p>
+
+        <div class="kelompok">
+          <h3>[ SYS_LANGUAGES & TOOLS ]</h3>
+          <ul class="skill-daftar">
+            <li class="skill-item" data-skill="Python / C++">
+              <div class="skill-kepala"><span>Python / C++</span><span class="skill-nilai">80%</span></div>
+              <div class="bar"><span class="bar-isi" style="--level:80%"></span></div>
+              <div class="skill-log" hidden>Status: Digunakan untuk logika sistem, otomasi script, dan data parsing.</div>
+            </li>
+            <li class="skill-item" data-skill="UI/UX Design">
+              <div class="skill-kepala"><span>UI/UX Design</span><span class="skill-nilai">85%</span></div>
+              <div class="bar"><span class="bar-isi" style="--level:85%"></span></div>
+              <div class="skill-log" hidden>Status: Perancangan antarmuka pengguna responsif dan berbasis pengalaman interaktif.</div>
+            </li>
+            <li class="skill-item" data-skill="Database Management">
+              <div class="skill-kepala"><span>Database Management</span><span class="skill-nilai">75%</span></div>
+              <div class="bar"><span class="bar-isi" style="--level:75%"></span></div>
+              <div class="skill-log" hidden>Status: Manajemen struktur basis data relasional untuk aplikasi web.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="kelompok">
+          <h3>[ SECURITY & ENV ]</h3>
+          <ul class="chips">
+            <li>Linux (Parrot OS / WSL)</li>
+            <li>Termux</li>
+            <li>Gobuster & Dirb</li>
+            <li>John the Ripper (JTR)</li>
+            <li>CapCut Video Editing</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="proyek" class="bagian">
+        <h2>projects.exe</h2>
+        <div class="filter-bar" data-target="daftarProyek">
+          <button type="button" data-filter="semua" aria-pressed="true">[*] All</button>
+          <button type="button" data-filter="sec" aria-pressed="false">[ ] Security</button>
+          <button type="button" data-filter="web" aria-pressed="false">[ ] Web_Dev</button>
+        </div>
+
+        <div class="daftar" id="daftarProyek">
+          <article class="item" data-kategori="web">
+            <div class="item-meta">2026</div>
+            <div class="item-isi">
+              <h3><button class="toggle" type="button" aria-expanded="false" aria-controls="p1">Sistem Database & UI Web</button></h3>
+              <p>Pengembangan struktur antarmuka dan basis data untuk aplikasi web.</p>
+              <div class="detail" id="p1" hidden>
+                <ul class="chips kecil">
+                  <li>HTML/CSS</li>
+                  <li>SQL</li>
+                  <li>UI/UX</li>
+                </ul>
+                <a class="tautan" href="#" target="_blank" rel="noopener">[ Repository Git / GitHub ]</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="item" data-kategori="sec">
+            <div class="item-meta">2026</div>
+            <div class="item-isi">
+              <h3><button class="toggle" type="button" aria-expanded="false" aria-controls="p2">Simulasi Enumerasi Direktori</button></h3>
+              <p>Mempelajari pemetaan kerentanan dan struktur sistem pada local network.</p>
+              <div class="detail" id="p2" hidden>
+                <ul class="chips kecil">
+                  <li>Parrot OS</li>
+                  <li>Gobuster</li>
+                </ul>
+                <a class="tautan" href="#" target="_blank" rel="noopener">[ Repository Git / GitHub ]</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="pengalaman" class="bagian">
+        <h2>experience.log</h2>
+        <div class="daftar">
+          <div class="item riwayat">
+            <p class="item-meta">2026</p>
+            <div class="item-isi">
+              <h3>Peserta Aktif & Peraih Prestasi Informatika</h3>
+              <p class="lembaga">Olimpiade Sains Siswa Nasional (OSSN)</p>
+              <p>Mengikuti dan menjuarai ajang kompetisi sains tingkat nasional di bidang Informatika.</p>
+            </div>
+          </div>
+          <div class="item riwayat">
+            <p class="item-meta">2026</p>
+            <div class="item-isi">
+              <h3>Pelatihan Cyber Security</h3>
+              <p class="lembaga">Merdeka Siber</p>
+              <p>Aktif mengikuti program pelatihan dan webinar teknis seputar penetration testing, bug bounty, dan kerentanan web.</p>
+            </div>
+          </div>
+          <div class="item riwayat">
+            <p class="item-meta">2026 – Sekarang</p>
+            <div class="item-isi">
+              <h3>Pelatihan Digital Talent (DTS)</h3>
+              <p class="lembaga">Kementerian Komunikasi dan Digital (Komdigi)</p>
+              <p>Mengikuti program pengembangan kompetensi talenta digital nasional untuk memperdalam keahlian di bidang teknologi.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="prestasi" class="bagian">
+        <h2>achievements.log</h2>
+        <div class="daftar">
+          <article class="item">
+            <div class="item-meta">2026</div>
+            <div class="item-isi">
+              <h3><button class="toggle" type="button" aria-expanded="false" aria-controls="pr4">Medali Emas OSSN 2026 - Bidang Informatika</button></h3>
+              <p class="lembaga">Pusat Kejuaraan Sains Nasional (Puskanas)</p>
+              <div class="detail" id="pr4" hidden>
+                <p>Meraih Medali Emas dengan predikat A+ pada ajang Olimpiade Sains Siswa Nasional (OSSN) tingkat nasional di bidang Informatika pada tanggal 28 Juni 2026.</p>
+                <img src="1 (4).jpeg" alt="Medali Emas dan Sertifikat OSSN" class="img-cyber">
+                <img src="1 (6).jpeg" alt="Poster Ucapan Selamat OSSN dari SMK Darussalam" class="img-cyber">
+              </div>
+            </div>
+          </article>
+          
+          <article class="item">
+            <div class="item-meta">2026</div>
+            <div class="item-isi">
+              <h3><button class="toggle" type="button" aria-expanded="false" aria-controls="pr1">Security Assessment - Portal Publik</button></h3>
+              <p class="lembaga">JDIH DPRD & Portal Kesra Makassar</p>
+              <div class="detail" id="pr1" hidden>
+                <p>Melakukan penilaian keamanan dan pengujian kerentanan independen (bug hunting) lalu melaporkannya ke otoritas terkait untuk ditambal.</p>
+                <img src="https://via.placeholder.com/600x300/0a0f0d/00ff41?text=INSERT_BUKTI_REPORT.JPG" alt="Bukti Penemuan Bug" class="img-cyber">
+              </div>
+            </div>
+          </article>
+
+          <article class="item">
+            <div class="item-meta">2026</div>
+            <div class="item-isi">
+              <h3><button class="toggle" type="button" aria-expanded="false" aria-controls="pr2">Siswa Terbaik 2 - Kelas X RPL</button></h3>
+              <p class="lembaga">SMK Darussalam Makassar</p>
+              <div class="detail" id="pr2" hidden>
+                <p>Meraih peringkat 2 (Siswa Terbaik 2) pada Penilaian Semester Genap Kelas X Tahun Ajaran 2025/2026 untuk Konsentrasi Keahlian Rekayasa Perangkat Lunak.</p>
+                <img src="1 (1).jpeg" alt="Sertifikat Peringkat 2 Semester Genap" class="img-cyber">
+              </div>
+            </div>
+          </article>
+
+          <article class="item">
+            <div class="item-meta">2025</div>
+            <div class="item-isi">
+              <h3><button class="toggle" type="button" aria-expanded="false" aria-controls="pr3">Siswa Terbaik 1 - Kelas X RPL</button></h3>
+              <p class="lembaga">SMK Darussalam Makassar</p>
+              <div class="detail" id="pr3" hidden>
+                <p>Meraih peringkat 1 (Siswa Terbaik 1) pada Penilaian Semester Ganjil Kelas X Tahun Ajaran 2025/2026 untuk Konsentrasi Keahlian Rekayasa Perangkat Lunak.</p>
+                <img src="1 (2).jpeg" alt="Sertifikat Peringkat 1 Semester Ganjil" class="img-cyber">
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="pelatihan" class="bagian">
+        <h2>training.cert</h2>
+        <div class="daftar">
+          <article class="item">
+            <div class="item-meta">2026</div>
+            <div class="item-isi">
+              <h3><button class="toggle" type="button" aria-expanded="false" aria-controls="pl3">Webinar: Cross-Tenant Cookie Hijacking & Persistent Session Lock</button></h3>
+              <p class="lembaga">Merdeka Siber</p>
+              <div class="detail" id="pl3" hidden>
+                <p>Berpartisipasi dalam sesi berbagi (sharing session) mengenai kerentanan web dan penguncian sesi bersama Sanjaya Muhamad Faishal pada 6 September 2026.</p>
+                <img src="0 (2).png" alt="Sertifikat Cross-Tenant Cookie Hijacking" class="img-cyber">
+              </div>
+            </div>
+          </article>
+
+          <article class="item">
+            <div class="item-meta">2026</div>
+            <div class="item-isi">
+              <h3><button class="toggle" type="button" aria-expanded="false" aria-controls="pl2">Webinar: Bug Bounty From Zero to First Bounty</button></h3>
+              <p class="lembaga">Merdeka Siber</p>
+              <div class="detail" id="pl2" hidden>
+                <p>Berpartisipasi dalam sesi berbagi (sharing session) mengenai langkah awal memulai bug bounty bersama Delbert Giovanni Lie pada 9 Agustus 2026.</p>
+                <img src="0 (1).png" alt="Sertifikat Bug Bounty" class="img-cyber">
+              </div>
+            </div>
+          </article>
+
+          <article class="item">
+            <div class="item-meta">2025 – 2026</div>
+            <div class="item-isi">
+              <h3><button class="toggle" type="button" aria-expanded="false" aria-controls="pl1">AI Engineer Learning Track</button></h3>
+              <p class="lembaga">Google AI & Machine Learning</p>
+              <div class="detail" id="pl1" hidden>
+                <p>Mempelajari dasar pemrograman Python, konsep Artificial Intelligence, dan pemanfaatan Google AI Studio.</p>
+                <img src="https://via.placeholder.com/600x400/0a0f0d/00ff41?text=INSERT_SERTIFIKAT.JPG" alt="Sertifikat Pelatihan AI" class="img-cyber">
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="kontak" class="bagian">
+        <h2>contact.sh</h2>
+        <p>Email direct_link: <a id="emailLink" class="tautan" href="mailto:shafiraaelivia1712@gmail.com">shafiraaelivia1712@gmail.com</a></p>
+
+        <form class="kontak-form" id="formKontak">
+          <label>USER_NAME
+            <input type="text" name="nama" autocomplete="off" required placeholder="input_name...">
+          </label>
+          <label>USER_EMAIL
+            <input type="email" name="email" autocomplete="off" required placeholder="input_email...">
+          </label>
+          <label>PAYLOAD (Message)
+            <textarea name="pesan" required placeholder="type_your_message_here..."></textarea>
+          </label>
+          <div class="tombol-baris">
+            <button class="tombol" type="submit">> EXECUTE_SEND</button>
+            <button class="tombol sekunder" type="button" id="tombolSalin">> COPY_EMAIL</button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <p>SYSTEM_HALT — &copy; <span id="tahun"></span> Zhafran RP</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="lightbox-modal" id="lightboxModal">
+    <button class="lightbox-close" id="lightboxClose">[X CLOSE]</button>
+    <img class="lightbox-content" id="lightboxImg" src="" alt="Zoomed Certificate">
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var audioCtx = null;
+      var soundEnabled = true;
+
+      function playBeep(freq, type, duration) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.value = freq || 440;
+          gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (duration || 0.08));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (duration || 0.08));
+        } catch (e) {}
+      }
+
+      var soundBtns = document.querySelectorAll('.tombol-audio');
+      function toggleSound() {
+        soundEnabled = !soundEnabled;
+        soundBtns.forEach(function(b) {
+          b.textContent = soundEnabled ? 'Sound: ON' : 'Sound: OFF';
+        });
+        if (soundEnabled) playBeep(880, 'triangle', 0.1);
+      }
+      soundBtns.forEach(function(b) { b.addEventListener('click', toggleSound); });
+
+      document.querySelectorAll('button, a').forEach(function(el) {
+        el.addEventListener('click', function() {
+          playBeep(600, 'sine', 0.04);
+        });
+      });
+
+      /* --- PEMUTAR AUDIO LAGU ASLI SESUAI NAMA FILE DI FOLDER --- */
+      var bgmAudio = document.getElementById('bgmAudio');
+      var bgmPlaying = false;
+
+      function toggleBGM() {
+        var bgmBtns = document.querySelectorAll('.tombol-bgm');
+        if (!bgmAudio) return;
+
+        if (bgmPlaying) {
+          bgmAudio.pause();
+          bgmPlaying = false;
+          bgmBtns.forEach(function(b) {
+            b.textContent = '♪ Perfect Face (Off)';
+            b.classList.remove('playing');
+          });
+        } else {
+          bgmAudio.play().then(function() {
+            bgmPlaying = true;
+            bgmBtns.forEach(function(b) {
+              b.textContent = '♪ Perfect Face (On)';
+              b.classList.add('playing');
+            });
+          }).catch(function(err) {
+            console.log("Audio play error:", err);
+            alert("Gagal memutar audio! Pastikan file MP3 berada di folder yang sama.");
+          });
+        }
+      }
+
+      document.querySelectorAll('.tombol-bgm').forEach(function(b) {
+        b.addEventListener('click', toggleBGM);
+      });
+
+      /* --- MATRIX RAIN & PARTICLE NETWORK TRACER --- */
+      var canvas = document.getElementById('matrixCanvas');
+      var ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      var katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+      var latin = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      var alphabet = katakana + latin;
+
+      var fontSize = 14;
+      var columns = canvas.width / fontSize;
+      var rainDrops = [];
+      for (var x = 0; x < columns; x++) {
+        rainDrops[x] = 1;
+      }
+
+      var particles = [];
+      for(var i=0; i<40; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 1.0,
+          vy: (Math.random() - 0.5) * 1.0
+        });
+      }
+      var mouse = { x: null, y: null };
+      window.addEventListener('mousemove', function(e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      function drawMatrix() {
+        ctx.fillStyle = 'rgba(2, 4, 2, 0.08)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        var currentTheme = document.documentElement.getAttribute('data-theme');
+        var themeColor = currentTheme === 'neon' ? '#00f0ff' : '#00ff41';
+
+        ctx.fillStyle = themeColor;
+        ctx.font = fontSize + 'px monospace';
+
+        for (var i = 0; i < rainDrops.length; i++) {
+          var text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+          ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+          if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            rainDrops[i] = 0;
+          }
+          rainDrops[i]++;
+        }
+
+        ctx.lineWidth = 0.5;
+        for(var j=0; j<particles.length; j++) {
+          var p = particles[j];
+          p.x += p.vx;
+          p.y += p.vy;
+          if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if(p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          ctx.fillStyle = themeColor;
+          ctx.fillRect(p.x, p.y, 2, 2);
+
+          for(var k=j+1; k<particles.length; k++) {
+            var p2 = particles[k];
+            var dx = p.x - p2.x;
+            var dy = p.y - p2.y;
+            var dist = Math.sqrt(dx*dx + dy*dy);
+            if(dist < 100) {
+              ctx.strokeStyle = currentTheme === 'neon' ? 'rgba(0,240,255,0.15)' : 'rgba(0,255,65,0.15)';
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+
+          if(mouse.x !== null && mouse.y !== null) {
+            var mdx = p.x - mouse.x;
+            var mdy = p.y - mouse.y;
+            var mdist = Math.sqrt(mdx*mdx + mdy*mdy);
+            if(mdist < 120) {
+              ctx.strokeStyle = currentTheme === 'neon' ? 'rgba(0,240,255,0.3)' : 'rgba(0,255,65,0.3)';
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+      setInterval(drawMatrix, 30);
+
+      var startTime = Date.now();
+      function updateUptime() {
+        var diff = Math.floor((Date.now() - startTime) / 1000);
+        var h = String(Math.floor(diff / 3600)).padStart(2, '0');
+        var m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+        var s = String(diff % 60).padStart(2, '0');
+        var el = document.getElementById('sysUptime');
+        if (el) el.textContent = h + ':' + m + ':' + s;
+      }
+      setInterval(updateUptime, 1000);
+
+      var termInput = document.getElementById('terminalInput');
+      var termOutput = document.getElementById('terminalOutput');
+
+      if (termInput) {
+        termInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') {
+            playBeep(900, 'square', 0.05);
+            var cmd = termInput.value.trim().toLowerCase();
+            var cmdDiv = document.createElement('div');
+            cmdDiv.textContent = 'guest@zhafran:~$ ' + termInput.value;
+            termOutput.appendChild(cmdDiv);
+
+            var resDiv = document.createElement('div');
+            resDiv.style.color = 'var(--ink)';
+
+            if (cmd === 'help') {
+              resDiv.innerHTML = 'Perintah interaktif:<br>- <b>whoami</b> : Profil singkat<br>- <b>skills</b> : Keahlian utama<br>- <b>projects</b> : Daftar sistem proyek<br>- <b>awards</b> : Prestasi & Medali Emas<br>- <b>bgm</b> : Putar/matikan lagu Perfect Face<br>- <b>clear</b> : Bersihkan terminal';
+            } else if (cmd === 'whoami') {
+              resDiv.textContent = 'Muh. Zhafran Ridwan Putra - Siswa RPL SMK Darussalam Makassar, Cyber Security & UI/UX Designer.';
+            } else if (cmd === 'skills') {
+              resDiv.textContent = 'Python, C++, Linux (Parrot/WSL), Gobuster, Dirb, Database, UI/UX Design.';
+            } else if (cmd === 'projects') {
+              resDiv.textContent = 'Proyek aktif: Sistem Database Web & Simulasi Enumerasi Direktori.';
+            } else if (cmd === 'awards') {
+              resDiv.textContent = 'Peraih Medali Emas OSSN 2026 Bidang Informatika & Siswa Terbaik 1/2 RPL SMK Darussalam.';
+            } else if (cmd === 'bgm') {
+              toggleBGM();
+              resDiv.textContent = 'Lagu Perfect Face toggled.';
+            } else if (cmd === 'clear') {
+              termOutput.innerHTML = '<div>Zhafran_CLI v2.6 dibersihkan.</div>';
+              termInput.value = '';
+              return;
+            } else if (cmd === '') {
+              resDiv.textContent = '';
+            } else {
+              resDiv.textContent = 'Perintah tidak dikenal: "' + cmd + '". Ketik "help" untuk panduan.';
+            }
+
+            termOutput.appendChild(resDiv);
+            termInput.value = '';
+            termOutput.scrollTop = termOutput.scrollHeight;
+          }
+        });
+      }
+
+      document.querySelectorAll('.skill-item').forEach(function(item) {
+        item.addEventListener('click', function() {
+          var log = item.querySelector('.skill-log');
+          if (log) {
+            var hidden = log.hasAttribute('hidden');
+            document.querySelectorAll('.skill-log').forEach(function(l) { l.setAttribute('hidden', ''); });
+            if (hidden) log.removeAttribute('hidden');
+          }
+        });
+      });
+
+      var modal = document.getElementById('lightboxModal');
+      var modalImg = document.getElementById('lightboxImg');
+      var modalClose = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('.img-cyber').forEach(function(img) {
+        img.addEventListener('click', function() {
+          if (!img.src.includes('placeholder.com')) {
+            modal.classList.add('aktif');
+            modalImg.src = img.src;
+          }
+        });
+      });
+
+      function tutupLightbox() {
+        modal.classList.remove('aktif');
+      }
+      if (modalClose) modalClose.addEventListener('click', tutupLightbox);
+      if (modal) modal.addEventListener('click', function(e) {
+        if (e.target === modal) tutupLightbox();
+      });
+
+      var akar = document.documentElement;
+      var tombolTema = document.getElementById('tombolTema');
+      var tombolTemaMobile = document.getElementById('tombolTemaMobile');
+
+      function terapkanTema(tema, simpan) {
+        akar.setAttribute('data-theme', tema);
+        var teksTema = tema === 'neon' ? 'Matrix' : 'Neon';
+        if (tombolTema) tombolTema.textContent = teksTema;
+        if (tombolTemaMobile) tombolTemaMobile.textContent = teksTema;
+        if (simpan) {
+          try { localStorage.setItem('tema', tema); } catch (e) {}
+        }
+      }
+
+      if (tombolTema) {
+        tombolTema.addEventListener('click', function () {
+          var sekarang = akar.getAttribute('data-theme') || 'matrix';
+          terapkanTema(sekarang === 'matrix' ? 'neon' : 'matrix', true);
+        });
+      }
+
+      if (tombolTemaMobile) {
+        tombolTemaMobile.addEventListener('click', function () {
+          var sekarang = akar.getAttribute('data-theme') || 'matrix';
+          terapkanTema(sekarang === 'matrix' ? 'neon' : 'matrix', true);
+        });
+      }
+
+      var tautanMenu = document.querySelectorAll('.menu a[href^="#"], .mobile-taskbar a[href^="#"]');
+      var bagianAktif = document.querySelectorAll('main section[id]');
+
+      if ('IntersectionObserver' in window) {
+        var pengamatMenu = new IntersectionObserver(function (entri) {
+          entri.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            tautanMenu.forEach(function (a) {
+              if (a.getAttribute('href') === '#' + e.target.id) {
+                a.setAttribute('aria-current', 'true');
+              } else {
+                a.removeAttribute('aria-current');
+              }
+            });
+          });
+        }, { rootMargin: '-35% 0px -60% 0px' });
+        bagianAktif.forEach(function (s) { pengamatMenu.observe(s); });
+      }
+
+      var barIsi = document.querySelectorAll('.bar-isi');
+      if ('IntersectionObserver' in window) {
+        var pengamatBar = new IntersectionObserver(function (entri, pengamat) {
+          entri.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add('terlihat');
+              pengamat.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.4 });
+        barIsi.forEach(function (b) { pengamatBar.observe(b); });
+      }
+
+      document.querySelectorAll('.toggle').forEach(function (tombol) {
+        tombol.addEventListener('click', function () {
+          var panel = document.getElementById(tombol.getAttribute('aria-controls'));
+          if (!panel) return;
+          var terbuka = tombol.getAttribute('aria-expanded') === 'true';
+          tombol.setAttribute('aria-expanded', String(!terbuka));
+          panel.hidden = terbuka;
+        });
+      });
+
+      document.querySelectorAll('.filter-bar').forEach(function (bar) {
+        var daftar = document.getElementById(bar.getAttribute('data-target'));
+        var tombolFilter = bar.querySelectorAll('button');
+
+        tombolFilter.forEach(function (tombol) {
+          tombol.addEventListener('click', function () {
+            var pilihan = tombol.getAttribute('data-filter');
+            tombolFilter.forEach(function (t) {
+              var asli = t.textContent.replace(/\[.\] /, '');
+              t.textContent = (t === tombol ? '[*] ' : '[ ] ') + asli;
+              t.setAttribute('aria-pressed', String(t === tombol));
+            });
+
+            daftar.querySelectorAll('[data-kategori]').forEach(function (item) {
+              item.hidden = !(pilihan === 'semua' || item.getAttribute('data-kategori') === pilihan);
+            });
+          });
+        });
+      });
+
+      var toast = document.getElementById('toast');
+      var waktuToast;
+
+      function tampilToast(pesan) {
+        toast.textContent = pesan;
+        toast.classList.add('tampil');
+        clearTimeout(waktuToast);
+        waktuToast = setTimeout(function () { toast.classList.remove('tampil'); }, 2000);
+      }
+
+      var emailTujuan = 'shafiraaelivia1712@gmail.com';
+      document.getElementById('tombolSalin').addEventListener('click', function () {
+        navigator.clipboard.writeText(emailTujuan).then(function() {
+          tampilToast('SUCCESS: Email disalin ke clipboard');
+        });
+      });
+
+      document.getElementById('formKontak').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = e.target;
+        window.location.href = 'mailto:' + emailTujuan + '?subject=' + encodeURIComponent('Ping dari ' + f.nama.value) + '&body=' + encodeURIComponent(f.pesan.value);
+      });
+
+      document.getElementById('tahun').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
